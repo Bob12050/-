@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rune Card Clash v0.5 New Evolution Lines</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top">
+    <div class="brand"><div class="crest"></div><div><h1>Rune Card Clash</h1><div class="version">v0.5 New Lines</div></div></div>
+    <div class="headerActions"><span class="goldChip" id="goldChip">0 G</span><button class="secondary iconBtn" id="saveBtn" title="保存" aria-label="保存">💾</button><button class="secondary iconBtn" id="resetBtn" title="リセット" aria-label="リセット">↺</button></div>
+  </div>
+</header>
+
+<section class="section active" id="screen-home">
+  <div class="grid">
+    <div class="panel full heroPanel">
+      <h2>カードマスター拠点</h2>
+      <div class="statbar" id="homeStats"></div>
+    </div>
+    <div class="panel full">
+      <div class="flex"><h3>現在のチーム</h3><button class="secondary right" id="autoTeamBtn">おすすめ編成</button></div>
+      <div class="teamStrip" id="teamStrip"></div>
+    </div>
+    <div class="panel full">
+      <div class="flex"><h3>所持カード</h3><span class="muted" id="ownedHint"></span></div>
+      <div class="filterBar" id="ownedFilter"></div>
+      <div class="cards" id="ownedCards"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screen-battle">
+  <div class="grid">
+    <div class="panel full" id="stagePanel">
+      <div class="flex"><h2>ステージ選択</h2><span class="muted">ボスを倒すと次のステージが解放されます。</span></div>
+      <div class="stageGrid" id="stageGrid"></div>
+    </div>
+    <div class="panel full hidden" id="battlePanel">
+      <div class="sideTitle"><span id="battleTitle">Battle</span><button class="danger" id="giveUpBtn">撤退</button></div>
+      <div class="arena">
+        <div>
+          <div class="sideTitle"><span>敵チーム</span><span class="muted" id="enemyPhaseLabel"></span></div>
+          <div class="battleRows" id="enemyRow"></div>
+        </div>
+        <div>
+          <div class="sideTitle"><span>味方チーム</span><span class="muted" id="turnLabel"></span></div>
+          <div class="battleRows" id="playerRow"></div>
+        </div>
+        <div class="battleControls">
+          <div class="reelBox">
+            <div class="flex"><b id="activeName">待機中</b><span class="tag" id="activeElement">-</span><span class="muted" id="targetLabel"></span></div>
+            <div class="reel" id="reel"></div>
+            <div class="flex"><button id="spinBtn">リール開始</button><button class="good" id="stopBtn" disabled>ストップ</button><button class="secondary" id="autoBattleBtn">オート</button></div>
+            <p class="muted small">敵カードをタップすると狙う相手を変更できます。何も選ばない場合は生存中の敵を自動で狙います。</p>
+          </div>
+          <div class="log" id="battleLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screen-evolution">
+  <div class="grid">
+    <div class="panel full">
+      <div class="flex"><h2>進化</h2><span class="muted">条件Lvに到達したカードを進化できます。現在は進化後もレベルを維持します。</span></div>
+      <div class="evoSummary" id="evoSummary"></div>
+    </div>
+    <div class="panel two">
+      <h3>進化可能カード</h3>
+      <div class="evoList" id="evoReadyList"></div>
+    </div>
+    <div class="panel two">
+      <h3>進化ライン</h3>
+      <div class="evoTree" id="evoTree"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screen-codex">
+  <div class="panel">
+    <h2>図鑑</h2>
+    <p class="muted">未入手カードもシルエットで表示されます。追加進化ラインも含めて、系統ごとの所持・発見状況を表示します。</p>
+    <div class="codexProgress" id="codexProgress"></div>
+    <h3>進化ライン図鑑</h3>
+    <div class="codexEvolutionTree" id="codexEvolutionTree"></div>
+    <h3>全カード一覧</h3>
+    <div class="filterBar" id="codexFilter"></div>
+    <div class="codexGrid" id="codexGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="screen-shop">
+  <div class="grid">
+    <div class="panel full">
+      <div class="flex"><h2>ショップ</h2><span class="muted">バトルで貯めたゴールドでアイテムを購入できます。経験値・捕獲率・リール強化に使えます。</span></div>
+      <div class="shopWallet" id="shopWallet"></div>
+    </div>
+    <div class="panel full">
+      <h3>アイテム</h3>
+      <div class="shopGrid" id="shopGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screen-help">
+  <div class="grid">
+    <div class="panel two"><h2>遊び方</h2><p>ステージを選び、味方3体のコマンドリールを順番に止めます。全員が行動すると敵ターンです。敵を全滅させると勝利です。</p><p class="muted">勝利後は経験値、カード化チャンス、リール強化候補が出ます。条件Lvに到達したカードは「進化」タブで進化できます。</p></div>
+    <div class="panel two"><h2>属性相性</h2><p class="muted">火→風、風→土、土→水、水→火、光↔闇 が有利です。有利ならダメージ約1.35倍、不利なら約0.75倍。</p><p class="muted">相性とリール育成でボス攻略が楽になります。</p></div>
+    <div class="panel full">
+      <h3>v0.5で追加したもの</h3>
+      <div class="rewardList">
+        <div class="reward"><b>新規5系統追加</b><br><span class="muted">甲殻・雷獣・毒茸・機兵・砂竜の5ラインを追加。</span></div>
+        <div class="reward"><b>60体規模へ拡張</b><br><span class="muted">進化ライン19系統57体＋旧ボス互換3体の構成に整理。</span></div>
+        <div class="reward"><b>第18章まで拡張</b><br><span class="muted">v0.4.4のカード化率と序盤バランスを維持しつつ、新規ライン用ステージを追加。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="modalWrap hidden" id="rewardModal"><div class="modal" id="rewardBody"></div></div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="js/core/config.js"></script>
+<script src="js/core/helpers.js"></script>
+<script src="js/data/elements.js"></script>
+<script src="js/data/commands.js"></script>
+<script src="js/data/commands-extra.js"></script>
+<script src="js/data/monsters/monster-lines-core.js"></script>
+<script src="js/data/monsters/monster-lines-wave-01.js"></script>
+<script src="js/data/monsters/monster-lines-wave-02.js"></script>
+<script src="js/data/monsters/monster-lines-wave-03.js"></script>
+<script src="js/data/monsters/monster-standalone.js"></script>
+<script src="js/data/monsters/monster-legacy.js"></script>
+<script src="js/data/monsters/monster-taxonomy.js"></script>
+<script src="js/data/stages/stage-main.js"></script>
+<script src="js/data/index.js"></script>
+<script src="js/dev/data-validator.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

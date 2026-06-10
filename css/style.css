@@ -1,0 +1,280 @@
+/* =========================================================
+   Rune Card Clash v0.5 — モバイルファーストUI刷新
+   - 下部固定タブナビ(スマホゲーム風)
+   - 薄型ヘッダー(ロゴ+ゴールド+保存/リセット)
+   - 深い藍×アンバーのテーマ
+   基本はスマホ縦持ち向けに書き、min-width:761px でPC向けに拡張
+   ========================================================= */
+:root{
+  --bg:#0a0d1c;
+  --bg2:#131a33;
+  --panel:rgba(255,255,255,.045);
+  --panel-solid:#171d36;
+  --ink:#f2f4ff;
+  --muted:#9aa3c7;
+  --gold:#ffc94d;
+  --gold-deep:#c98a1e;
+  --red:#ff6b7a;
+  --blue:#5cc8ff;
+  --green:#5ce8a4;
+  --purple:#b89cff;
+  --line:rgba(255,255,255,.10);
+  --line-gold:rgba(255,201,77,.30);
+  --shadow:0 14px 36px rgba(0,0,0,.4);
+  --radius:20px;
+  --nav-h:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:
+  radial-gradient(900px 480px at 80% -10%,rgba(94,76,210,.32) 0%,transparent 60%),
+  radial-gradient(700px 420px at 0% 0%,rgba(38,108,182,.22) 0%,transparent 55%),
+  linear-gradient(180deg,#0d1228 0%,var(--bg) 52%,#060812 100%);
+  color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;}
+body{padding:env(safe-area-inset-top) 0 calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px)}
+button,input,select{font:inherit}
+button{border:0;border-radius:14px;padding:11px 14px;background:linear-gradient(180deg,#ffd970,#e09a26);color:#241402;font-weight:800;box-shadow:0 3px 0 #8a5a10,0 8px 18px rgba(255,201,77,.18);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a10}
+button.secondary{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
+button.danger{background:linear-gradient(180deg,#ff8d99,#cf3a4c);color:#fff;box-shadow:0 3px 0 #71202b}
+button.good{background:linear-gradient(180deg,#7df0b4,#26a663);color:#062514;box-shadow:0 3px 0 #155f39}
+button:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- レイアウト骨格 ---------- */
+.app{max-width:1180px;margin:0 auto;padding:10px 12px 0}
+header{position:sticky;top:0;z-index:10;margin:-10px -12px 12px;padding:8px 14px;background:rgba(8,10,22,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.crest{width:34px;height:34px;border-radius:11px;background:conic-gradient(from 180deg,#ffd970,#8a5a10,#ffd970,#6a4ce0,#ffd970);box-shadow:0 0 16px rgba(255,201,77,.3)}
+h1{margin:0;font-size:15px;line-height:1.05;white-space:nowrap;letter-spacing:.02em}
+.version{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.headerActions{display:flex;gap:7px;align-items:center}
+.goldChip{font-weight:900;font-size:13px;color:var(--gold);background:rgba(255,201,77,.12);border:1px solid var(--line-gold);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.iconBtn{padding:7px 10px;font-size:15px;line-height:1;border-radius:12px}
+
+/* ---------- 下部タブナビ ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(6,1fr);gap:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(10,12,26,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;box-shadow:none;border-radius:14px;padding:4px 2px;color:var(--muted);font-weight:700}
+.tab:active{transform:none}
+.tabIcon{font-size:19px;line-height:1;filter:grayscale(.7) brightness(.85);transition:filter .15s,transform .15s}
+.tabLabel{font-size:10px;letter-spacing:.04em}
+.tab.active{background:linear-gradient(180deg,rgba(255,201,77,.18),rgba(255,201,77,.06));color:var(--gold);box-shadow:0 0 0 1px var(--line-gold) inset}
+.tab.active .tabIcon{filter:none;transform:translateY(-1px) scale(1.12)}
+
+/* ---------- パネル/グリッド ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;backdrop-filter:blur(6px)}
+.panel h2,.panel h3{margin:0 0 10px}.panel h2{font-size:17px;letter-spacing:.02em}.panel h3{font-size:14px;color:var(--gold);letter-spacing:.04em}
+.heroPanel{background:linear-gradient(160deg,rgba(106,76,224,.20),rgba(255,255,255,.03) 55%);border-color:rgba(150,120,255,.25)}
+.muted{color:var(--muted);font-size:13px}.small{font-size:12px}.tiny{font-size:11px}.hidden{display:none!important}
+.two,.three,.four,.full{grid-column:1}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}
+.section{display:none}.section.active{display:block;animation:screenIn .22s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- ステータスチップ(横スクロール) ---------- */
+.statbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px;scrollbar-width:none}
+.statbar::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;min-width:86px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.pill b{display:block;font-size:15px;color:#fff}.pill span{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- チーム ---------- */
+.teamStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{min-height:120px;border:1.5px dashed rgba(255,201,77,.4);border-radius:16px;background:rgba(255,255,255,.03);padding:9px;position:relative;overflow:hidden}
+.slot:before{content:"";position:absolute;inset:-40px auto auto -40px;width:90px;height:90px;background:rgba(255,201,77,.08);border-radius:50%}
+.slot.empty{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px}
+
+/* ---------- カード ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{position:relative;overflow:hidden;border-radius:18px;padding:11px;background:linear-gradient(180deg,#232a4d,#141831);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.card:after{content:"";position:absolute;right:-34px;top:-34px;width:110px;height:110px;border-radius:50%;background:var(--aura,rgba(255,201,77,.13));filter:blur(2px);z-index:0}
+.card>*{position:relative;z-index:1}
+.card.selected{outline:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,201,77,.14),var(--shadow)}
+.card.enemy{border-color:rgba(255,107,122,.4)}
+.card.dead{filter:grayscale(1);opacity:.4}
+.card.activeUnit{outline:2px solid #fff3b8;box-shadow:0 0 18px rgba(255,225,130,.25),var(--shadow)}
+.card.evoReady{outline:2px solid rgba(92,232,164,.85);box-shadow:0 0 0 4px rgba(92,232,164,.12),var(--shadow)}
+.monsterIcon{height:62px;display:flex;align-items:center;justify-content:center;font-size:42px;text-shadow:0 6px 18px rgba(0,0,0,.45)}
+.cardName{font-weight:900;font-size:14px;line-height:1.15}
+.stars{color:var(--gold);letter-spacing:-1px;font-size:11px}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 8px;background:rgba(0,0,0,.3);font-size:10.5px;color:#fff}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.hpbar{height:9px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden;border:1px solid rgba(255,255,255,.08);margin:6px 0}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#3fe06c,#ffd95e,#ff5f6e);width:100%}
+.xpbar i{background:linear-gradient(90deg,#5cc8ff,#b89cff)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.stats div{background:rgba(255,255,255,.05);border-radius:9px;padding:4px;text-align:center;font-size:10.5px;color:var(--muted)}
+.stats b{color:#fff}
+.cardActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cardActions button{padding:8px 6px;font-size:12px;flex:1;min-width:0;border-radius:11px;white-space:nowrap}
+.slot .cardName,.slot .tags{overflow:hidden}
+
+/* ---------- バトル ---------- */
+.arena{display:grid;grid-template-columns:1fr;gap:10px}
+.sideTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.05em}
+.battleRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.battleCard{min-height:140px;padding:9px}
+.battleCard .stats{display:none}
+.targetable{cursor:pointer}
+.targetable:hover{outline:2px solid var(--red)}
+.targeted{outline:2px solid var(--red);box-shadow:0 0 0 4px rgba(255,107,122,.16),0 0 18px rgba(255,107,122,.2)}
+.battleControls{display:grid;grid-template-columns:1fr;gap:10px}
+.reelBox{background:rgba(0,0,0,.3);border:1px solid var(--line-gold);border-radius:18px;padding:12px;box-shadow:0 0 28px rgba(255,201,77,.06) inset}
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.reelSlot{min-height:52px;border-radius:13px;background:#10142a;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;font-weight:900;font-size:12px;color:var(--muted)}
+.reelSlot.hot{background:linear-gradient(180deg,#ffe9a0,#e09a26);color:#241402;transform:translateY(-3px) scale(1.04);box-shadow:0 8px 18px rgba(255,201,77,.35)}
+.reelSlot.upgradable{outline:2px solid #7df0b4}
+.reelBox .flex button{flex:1;padding:13px 10px;font-size:14px;border-radius:14px}
+.log{height:150px;overflow:auto;background:rgba(0,0,0,.45);border-radius:14px;border:1px solid rgba(255,255,255,.07);padding:10px;font-size:12px;line-height:1.55}
+.log p{margin:.2em 0}
+.log .goodText{color:#86f5b4}.log .badText{color:#ff9aa6}.log .goldText{color:#ffd980}.log .blueText{color:#8fd2ff}
+
+/* ---------- ステージ ---------- */
+.stageGrid{display:grid;grid-template-columns:1fr;gap:9px}
+.stage{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stage h3{margin:0;font-size:14px;grid-column:2}
+.stage .muted{grid-column:2;margin:2px 0 0}
+.stage.locked{opacity:.45;filter:grayscale(1)}
+.stageBoss{font-size:34px;grid-row:span 2;align-self:center}
+.stageMeta{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 0;grid-column:1/-1}
+.stageMeta span{font-size:10.5px;background:rgba(0,0,0,.3);border-radius:99px;padding:3px 8px;color:var(--muted)}
+.stage button{grid-column:1/-1;margin-top:8px;padding:11px}
+
+/* ---------- モーダル/トースト ---------- */
+.modalWrap{position:fixed;inset:0;background:rgba(4,5,12,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+.modal{width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#262c52,#11142a);border:1px solid var(--line-gold);border-radius:24px 24px 0 0;box-shadow:0 -16px 60px rgba(0,0,0,.6);padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.modal h2{margin:0 0 10px}
+.rewardList{display:grid;gap:8px}
+.reward{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:10px}
+.upgradeOptions{display:grid;gap:8px;margin-top:10px}
+.upgrade{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:rgba(92,232,164,.07);border:1px solid rgba(92,232,164,.3);border-radius:14px;padding:10px}
+.upgrade b{color:#a8ffc9}.upgrade small{display:block;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:rgba(12,14,28,.95);color:var(--ink);border:1px solid var(--line-gold);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);z-index:30;font-weight:800;font-size:13px;white-space:nowrap}
+.flash{animation:flash .5s}@keyframes flash{0%{filter:brightness(2)}100%{filter:none}}
+
+/* ---------- 進化 ---------- */
+.evoSummary{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.evoSummary::-webkit-scrollbar{display:none}
+.evoList{display:grid;gap:8px}
+.evoRow{display:grid;grid-template-columns:1fr;gap:8px;align-items:center;background:rgba(92,232,164,.07);border:1px solid rgba(92,232,164,.32);border-radius:14px;padding:10px}
+.evoPair{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.evoPair span:first-child,.evoPair span:nth-last-child(2){font-size:24px}
+.evoPair b{color:#fff4c4}.evoPair em{font-style:normal;color:var(--muted);font-size:12px}
+.arrow,.evoArrow{color:var(--gold);font-weight:900}
+.evoTree{display:grid;gap:10px}
+.evoChain{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:10px}
+.evoChain h4{margin:0 0 8px;color:var(--gold)}
+.evoNodes{display:grid;grid-template-columns:1fr;gap:7px;align-items:center}
+.evoNode{min-height:0;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.2);padding:8px;text-align:center}
+.evoNode .monsterIcon{height:42px;font-size:32px}
+.evoNode b{display:block;font-size:12px}
+.evoNode small{display:block;margin-top:4px}
+.evoNode.owned{outline:2px solid rgba(92,232,164,.8)}
+.evoNode.locked{filter:grayscale(1);opacity:.5}
+.evoNode .needTag{margin-top:4px;color:var(--muted);font-size:10px}
+.evoNode.nextGoal{outline:2px solid rgba(255,201,77,.75);box-shadow:0 0 0 4px rgba(255,201,77,.1)}
+.evoNode.finalForm{background:linear-gradient(180deg,rgba(255,201,77,.12),rgba(0,0,0,.2))}
+.evoArrow{text-align:center;transform:rotate(90deg);padding:0;line-height:.6}
+.evoResult{text-align:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:16px}
+.evoResult .monsterIcon{height:auto;font-size:76px}
+
+/* ---------- 進化演出モーダル ---------- */
+.evolutionModal{background:radial-gradient(circle at 50% 0%,rgba(255,201,77,.26),transparent 38%),linear-gradient(180deg,#2c2a55,#11142a)!important}
+.evoResultHero{text-align:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12))}
+.evoResultHero:before{content:"";position:absolute;inset:-80px;background:conic-gradient(from 90deg,transparent,rgba(255,201,77,.18),transparent,rgba(92,232,164,.14),transparent);animation:evoSpin 4s linear infinite;z-index:0}
+.evoResultHero>*{position:relative;z-index:1}
+.evoCompare{display:grid;grid-template-columns:1fr;gap:8px;align-items:center;margin:10px 0}
+.evoBigCard{border:1px solid var(--line-gold);border-radius:18px;padding:12px;background:rgba(0,0,0,.24)}
+.evoBigCard.after{outline:2px solid rgba(92,232,164,.75);box-shadow:0 0 28px rgba(92,232,164,.16)}
+.evoBigIcon{font-size:62px;line-height:1;text-shadow:0 10px 26px rgba(0,0,0,.45);animation:evoPop .7s ease both}
+.evoBeam{font-size:28px;color:var(--gold);text-shadow:0 0 16px rgba(255,201,77,.55);animation:evoPulse .8s ease-in-out infinite alternate;transform:rotate(90deg)}
+.evoDeltaGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.evoDelta{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;padding:9px;text-align:center}
+.evoDelta b{display:block;color:#fff4c4;font-size:12px}
+.evoDelta .plus{color:#8effbb;font-weight:900}
+.evoReelCompare{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.evoReelBox{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px}
+.miniReel{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.miniReel span{border-radius:9px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.08);padding:5px;text-align:center;font-size:10px;color:var(--muted)}
+.miniReel.after span{background:rgba(92,232,164,.08);color:#dcffe9;border-color:rgba(92,232,164,.2)}
+.evoBurst{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.evoParticle{position:absolute;left:50%;top:50%;font-size:22px;animation:evoParticle .95s ease-out forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+@keyframes evoSpin{to{transform:rotate(360deg)}}
+@keyframes evoPop{0%{transform:scale(.6);filter:brightness(2);opacity:.2}70%{transform:scale(1.15);filter:brightness(1.6);opacity:1}100%{transform:scale(1);filter:none}}
+@keyframes evoPulse{from{transform:rotate(90deg) scale(.92);opacity:.7}to{transform:rotate(90deg) scale(1.1);opacity:1}}
+@keyframes evoParticle{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.25) rotate(260deg);opacity:0}}
+
+/* ---------- 図鑑 ---------- */
+.codexProgress{display:flex;gap:8px;overflow-x:auto;margin:10px 0 14px;scrollbar-width:none}
+.codexProgress::-webkit-scrollbar{display:none}
+.codexEvolutionTree{display:grid;gap:10px;margin:8px 0 16px}
+.codexFamilyCard{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:10px;overflow:hidden}
+.codexFamilyHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.codexFamilyHead h4{margin:0;color:var(--gold);font-size:13px}
+.progressRail{height:8px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.progressRail i{display:block;height:100%;background:linear-gradient(90deg,#5ce8a4,#ffc94d);width:0%}
+.codexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.codexCard.locked{filter:grayscale(1);opacity:.5}
+.codexCard.locked .monsterIcon{filter:brightness(.2)}
+
+/* ---------- フィルターバー ---------- */
+.filterBar{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;align-items:center;margin:6px -2px 12px;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:14px;padding:9px;scrollbar-width:none}
+.filterBar::-webkit-scrollbar{display:none}
+.filterBar select{flex:0 0 auto;background:#1b2140;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.filterBar .filterToggle{flex:0 0 auto;padding:7px 12px;font-size:12px;border-radius:999px}
+.filterBar .filterToggle.on{background:linear-gradient(180deg,#7df0b4,#26a663);color:#062514;box-shadow:0 3px 0 #155f39}
+.filterCount{flex:0 0 auto;color:var(--muted);font-size:12px;margin-left:auto;font-weight:700;white-space:nowrap}
+.filterEmpty{grid-column:1/-1;color:var(--muted);text-align:center;padding:20px;background:rgba(255,255,255,.04);border:1px dashed var(--line);border-radius:14px}
+
+/* ---------- ショップ ---------- */
+.shopWallet{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.shopWallet::-webkit-scrollbar{display:none}
+.shopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shopItem{background:linear-gradient(180deg,#232a4d,#141831);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.shopIcon{font-size:36px;text-align:center;text-shadow:0 6px 18px rgba(0,0,0,.45)}
+.shopItem b{font-size:13px}
+.shopBuy{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px;padding-top:6px}
+.shopBuy .priceTag{font-weight:900;color:var(--gold);font-size:13px}
+.shopBuy button{padding:8px 12px;font-size:12px}
+
+/* ---------- レア度タグ ---------- */
+.rarityTag{font-weight:900;border:1px solid rgba(255,255,255,.16)}
+.rarity1{background:rgba(255,255,255,.10)}
+.rarity2{background:rgba(80,220,140,.20)}
+.rarity3{background:rgba(90,170,255,.24)}
+.rarity4{background:rgba(255,210,90,.24);color:var(--gold)}
+.rarity5{background:linear-gradient(90deg,rgba(255,120,220,.3),rgba(140,120,255,.3))}
+
+/* =========================================================
+   PC/タブレット (761px〜): 横幅を活かして多カラム化
+   ========================================================= */
+@media(min-width:761px){
+  .app{padding:14px 16px 0}
+  h1{font-size:18px}
+  .crest{width:40px;height:40px}
+  .grid{grid-template-columns:repeat(12,1fr)}
+  .two{grid-column:span 6}.three{grid-column:span 4}.four{grid-column:span 3}.full{grid-column:1/-1}
+  .tabs{left:50%;right:auto;transform:translateX(-50%);width:min(560px,94vw);bottom:12px;border:1px solid var(--line);border-radius:22px;height:var(--nav-h);padding:6px}
+  body{padding-bottom:calc(var(--nav-h) + 26px)}
+  .toast{bottom:calc(var(--nav-h) + 30px)}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .codexGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .shopGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .stageGrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .stage{grid-template-columns:auto 1fr}
+  .monsterIcon{height:74px;font-size:46px}
+  .battleCard{min-height:160px}
+  .battleCard .stats{display:grid}
+  .battleControls{grid-template-columns:1.1fr .9fr}
+  .reel{grid-template-columns:repeat(6,1fr)}
+  .log{height:210px}
+  .evoNodes{grid-template-columns:1fr auto 1fr auto 1fr}
+  .evoArrow{transform:none;line-height:1}
+  .evoRow{grid-template-columns:1fr auto}
+  .evoCompare{grid-template-columns:1fr auto 1fr}
+  .evoBeam{transform:none}
+  @keyframes evoPulse{from{transform:scale(.92);opacity:.7}to{transform:scale(1.1);opacity:1}}
+  .evoReelCompare{grid-template-columns:1fr 1fr}
+  .modalWrap{align-items:center;padding:16px}
+  .modal{border-radius:24px;max-height:90vh}
+  .reelBox .flex button{flex:0 1 auto;padding:11px 16px}
+}
